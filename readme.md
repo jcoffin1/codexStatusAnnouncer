@@ -1,3 +1,7 @@
+# Codex Access Toolkit — legacy baseline
+
+This repository preserves an older Codex Status Announcer baseline. For the actively maintained add-on, use [ChatGPT Desktop Access](https://github.com/jcoffin1/chatgpt-desktop-access).
+
 # Codex Status Announcer
 
 Codex Status Announcer exposes live Codex desktop progress through NVDA speech

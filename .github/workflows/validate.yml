@@ -1,0 +1,22 @@
+name: Validate Python
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Run regression tests
+        run: python -m unittest discover -s tests -v
+      - name: Install static checker
+        run: python -m pip install ruff
+      - name: Check critical Python errors
+        run: python -m ruff check --select E9,F63,F7,F82 --config 'builtins = ["_", "ngettext", "pgettext", "npgettext"]' .
